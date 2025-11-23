@@ -1011,6 +1011,10 @@ on property:sys.boot_completed=1
 # Reduce power consumption and heating
     write /sys/devices/system/cpu/sched_mc_power_savings 2
 
+# Adaptive LMK
+    write /sys/module/lowmemorykiller/parameters/enable_adaptive_lmk 0
+    chmod 0400 /sys/module/lowmemorykiller/parameters/enable_adaptive_lmk
+
 service wireless_regdomain_update /vendor/bin/wireless-regdomain.sh
   class main
   user root
