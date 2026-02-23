@@ -1005,6 +1005,9 @@ on property:sys.boot_completed=1
     rm /data/system/perfd/default_values
     start mpdecision
 
+# Enable task-migration notifications on the top-app CPU cgroup
+    write /dev/cpuctl/top-app/cpu.notify_on_migrate 1
+
 service wireless_regdomain_update /vendor/bin/wireless-regdomain.sh
   class main
   user root
