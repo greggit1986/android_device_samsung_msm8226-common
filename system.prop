@@ -94,7 +94,7 @@ debug.hwui.use_buffer_age=false
 debug.renderengine.backend=gles
 #debug.renderengine.backend=threaded #msm8974
 debug.sf.disable_backpressure=1
-debug.sf.latch_unsignaled=1
+debug.sf.latch_unsignaled=0
 debug.sf.layer_caching_active_layer_timeout_ms=1000 #msm8974
 debug.sf.recomputecrop=0
 
