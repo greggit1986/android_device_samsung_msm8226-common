@@ -173,3 +173,5 @@
 # Radio Config HAL
 /(vendor|system/vendor)/bin/hw/android\.hardware\.radio\.config@1\.1-service.afyon    u:object_r:hal_radio_config_default_exec:s0
 
+# Wireless regulatory domain updater
+/(system/vendor|vendor)/bin/wireless-regdomain.sh    u:object_r:hal_wifi_supplicant_default_exec:s0

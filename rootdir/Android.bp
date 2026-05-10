@@ -35,3 +35,9 @@ sh_binary {
     src: "etc/scripts/init.post_boot.sh",
     vendor: true,
 }
+
+sh_binary {
+    name: "wireless-regdomain.sh",
+    src: "etc/scripts/wireless-regdomain.sh",
+    vendor: true,
+}
