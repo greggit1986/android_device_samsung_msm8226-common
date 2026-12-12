@@ -21,6 +21,24 @@
 #include <android-base/logging.h>
 
 #include <sys/stat.h>
+#include <time.h>
+
+namespace {
+
+int64_t getBoottimeMinusMonotonicNs() {
+    struct timespec boot_ts{}, mono_ts{};
+    if (clock_gettime(CLOCK_BOOTTIME, &boot_ts) != 0 ||
+        clock_gettime(CLOCK_MONOTONIC, &mono_ts) != 0) {
+        return 0;
+    }
+    const int64_t boot_ns = static_cast<int64_t>(boot_ts.tv_sec) * 1000000000LL +
+                            static_cast<int64_t>(boot_ts.tv_nsec);
+    const int64_t mono_ns = static_cast<int64_t>(mono_ts.tv_sec) * 1000000000LL +
+                            static_cast<int64_t>(mono_ts.tv_nsec);
+    return boot_ns - mono_ns;
+}
+
+}  // namespace
 
 namespace android {
 namespace hardware {
@@ -200,7 +218,14 @@ Return<void> Sensors::poll(int32_t maxCount, poll_cb _hidl_cb) {
     }
 
     const size_t count = (size_t)err;
+    const int64_t delta_ns = getBoottimeMinusMonotonicNs();
 
+    for (size_t i = 0; i < count; ++i) {
+        if (data[i].timestamp > 0) {
+            data[i].timestamp = static_cast<decltype(data[i].timestamp)>(
+                    static_cast<int64_t>(data[i].timestamp) + delta_ns);
+        }
+    }
     for (size_t i = 0; i < count; ++i) {
         if (data[i].type != SENSOR_TYPE_DYNAMIC_SENSOR_META) {
             continue;
