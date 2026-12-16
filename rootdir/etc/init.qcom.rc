@@ -326,6 +326,7 @@ on post-fs-data
 
     # Create directory for ril data
     mkdir /data/misc/radio 0775 radio radio
+    mkdir /data/data_test 0775 radio radio
     mkdir /data/misc/radio/hatp 0775 radio system
 
     # DRM and related files in EFS
@@ -883,11 +884,9 @@ service qmuxd /vendor/bin/qmuxd
     user radio
     group radio audio bluetooth gps diag oem_2950 log
 
-service vendor.netmgrd /vendor/bin/netmgrd
+service netmgrd /vendor/bin/netmgrd
     class main
-    user root
-    group radio readproc system wakelock oem_2950 net_raw inet
-    capabilities NET_ADMIN NET_RAW
+    group radio system wakelock
 
 service vendor.ril-daemon /vendor/bin/hw/rild
     class main
