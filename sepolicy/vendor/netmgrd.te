@@ -7,3 +7,5 @@ allow netmgrd fs_bpf:dir search;
 
 allow netmgrd default_prop:file read;
 allow netmgrd radio_prop:file read;
+
+allow netmgrd bpfloader:bpf prog_run;

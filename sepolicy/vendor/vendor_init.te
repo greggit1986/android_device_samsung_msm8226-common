@@ -59,3 +59,5 @@ allow vendor_init mpctl_data_file:file unlink;
 allow vendor_init camera_prop:property_service set;
 allow vendor_init radio_prop:file read;
 
+allow vendor_init data_test_data_file:dir create;
+
