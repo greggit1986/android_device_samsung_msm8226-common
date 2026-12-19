@@ -208,6 +208,7 @@ TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 
 # Recovery-afyon
 BOARD_CUSTOM_RECOVERY_KEYMAPPING := ../../$(COMMON_PATH)/recovery/recovery_keys.c
+BOARD_NO_RECOVERY_PATCH := true
 
 # SELinux
 include device/qcom/sepolicy-legacy/sepolicy.mk
